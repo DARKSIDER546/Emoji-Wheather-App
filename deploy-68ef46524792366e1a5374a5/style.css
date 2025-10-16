@@ -1,0 +1,471 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Animated background container */
+#weather-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    transition: background 1s ease-in-out;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin-top: 2rem;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+}
+
+.search-container {
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#cityInput {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px;
+    width: 300px;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#cityInput:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+#searchBtn {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    background: linear-gradient(45deg, #ff6b6b, #feca57);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+#searchBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* Initial state for weather result animation */
+.weather-result {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Visible state for weather result animation */
+.weather-result.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.emoji-container {
+    margin-bottom: 1rem;
+}
+
+.weather-emoji {
+    font-size: 5rem;
+    display: inline-block;
+}
+
+#cityName {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+}
+
+.temperature {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.description {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: capitalize;
+    font-weight: 400;
+}
+
+/* Footer Styles */
+footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.info-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.info-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.feature h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: white;
+    font-weight: 600;
+}
+
+.feature p {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+.about {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+}
+
+.about p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+}
+
+/* Keyframe animations for weather effects */
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes drift {
+    from { transform: translateX(-250px); }
+    to { transform: translateX(100vw); }
+}
+
+@keyframes lightning-flash {
+    0%, 5%, 10%, 15%, 20%, 25%, 30%, 100% { opacity: 0; }
+    12%, 27% { opacity: 1; }
+}
+
+/* Styling for animated elements */
+.rain-drop {
+    position: absolute;
+    bottom: 100%;
+    width: 2px;
+    height: 15px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5));
+    animation: fall linear infinite;
+}
+
+.snowflake {
+    position: absolute;
+    bottom: 100%;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    animation: fall linear infinite;
+}
+
+.cloud {
+    position: absolute;
+    width: 200px;
+    height: 60px;
+    background: #fff;
+    border-radius: 60px;
+    opacity: 0.6;
+    animation: drift linear infinite;
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 100px;
+    height: 100px;
+    top: -50px;
+    left: 40px;
+}
+
+.cloud::after {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    right: 40px;
+}
+
+.lightning {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.8);
+    animation: lightning-flash 4s linear infinite;
+}
+
+.sun-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .temperature {
+        font-size: 2.5rem;
+    }
+    
+    .weather-emoji {
+        font-size: 4rem;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #cityInput {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    footer {
+        padding: 2rem 1rem;
+    }
+}
+/* Fullscreen Weather Overlay */
+.fullscreen-weather-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10000;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.weather-info-overlay {
+    text-align: center;
+    color: white;
+    z-index: 10001;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    padding: 3rem;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.weather-info-overlay h1 {
+    font-size: 8rem;
+    margin: 0;
+    animation: pulse 2s infinite;
+}
+
+.weather-info-overlay h2 {
+    font-size: 3rem;
+    margin: 1rem 0;
+}
+
+.weather-info-overlay p {
+    font-size: 2rem;
+    margin: 0.5rem 0;
+}
+
+.exit-btn {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 3rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+/* Fullscreen Rain Animation */
+.fullscreen-rain-drop {
+    position: absolute;
+    top: -20px;
+    width: 3px;
+    height: 20px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.8));
+    animation: fullscreenRainFall linear infinite;
+    border-radius: 2px;
+}
+
+@keyframes fullscreenRainFall {
+    to {
+        transform: translateY(calc(100vh + 20px));
+    }
+}
+
+/* Fullscreen Snow Animation */
+.fullscreen-snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    user-select: none;
+    pointer-events: none;
+    animation: fullscreenSnowFall linear infinite;
+}
+
+@keyframes fullscreenSnowFall {
+    to {
+        transform: translateY(calc(100vh + 20px)) rotate(360deg);
+    }
+}
+
+/* Fullscreen Lightning */
+.fullscreen-lightning {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.9);
+    animation: lightningFlash 3s infinite;
+}
+
+@keyframes lightningFlash {
+    0%, 5%, 10%, 15%, 85%, 100% { opacity: 0; }
+    8%, 12% { opacity: 1; }
+}
+
+/* Weather-based CSS Variables */
+:root {
+    --theme-primary: #74ebd5;
+    --theme-secondary: #ACB6E5;
+    --theme-background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    --theme-text: #333;
+}
+
+/* Responsive Fullscreen */
+@media (max-width: 768px) {
+    .weather-info-overlay h1 {
+        font-size: 6rem;
+    }
+    
+    .weather-info-overlay h2 {
+        font-size: 2rem;
+    }
+    
+    .weather-info-overlay p {
+        font-size: 1.5rem;
+    }
+}

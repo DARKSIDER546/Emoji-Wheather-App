@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Weather - Fun Weather Forecasts</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#74ebd5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Emoji Weather">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="weather-bg"></div>
+    <div id="fullscreen-weather-overlay" class="fullscreen-weather-overlay" style="display:none;">
+        <div class="weather-info-overlay">
+            <h1 id="fullscreen-emoji">🌤️</h1>
+            <h2 id="fullscreen-city">City</h2>
+            <p id="fullscreen-temp">--°C</p>
+            <p id="fullscreen-description">Weather Description</p>
+            <button onclick="exitFullscreenWeather()" class="exit-btn">&times;</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🌤️ Emoji Weather</h1>
+            <p>Get instant forecasts with fun emojis!</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="cityInput" placeholder="Enter your city..." autocomplete="off">
+            <button id="searchBtn">🔍 Search</button>
+            <button id="geoBtn" title="Get current location weather">📍 Current Location</button>
+
+        </div>
+
+        <div id="weatherResult" class="weather-result">
+            <div class="emoji-container">
+                <span id="weatherEmoji" class="weather-emoji">🌤️</span>
+            </div>
+            <h2 id="cityName">City Name</h2>
+            <p id="temperature" class="temperature">--°C</p>
+            <p id="description" class="description">Weather Description</p>
+            <div class="feature-buttons">
+                <button id="notifyBtn" title="Enable notifications">🔔 Notify me</button>
+                <button id="shareBtn" title="Share weather">📤 Share</button>
+                <button id="voiceBtn" title="Ask by voice">🎙️ Voice</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="info-section">
+            <h2>Why You'll Love Emoji Weather</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>⚡ Fast & Simple</h3>
+                    <p>Get the weather you need in seconds with a clean, easy-to-use interface.</p>
+                </div>
+                <div class="feature">
+                    <h3>🎨 Dynamic Backgrounds</h3>
+                    <p>The entire page background changes to match the current weather conditions.</p>
+                </div>
+                <div class="feature">
+                    <h3>📱 Fully Responsive</h3>
+                    <p>Looks and works beautifully on your phone, tablet, and desktop.</p>
+                </div>
+            </div>
+        </div>
+        <div class="about">
+            <h2>About the Project</h2>
+            <p>Emoji Weather started as a simple idea: what if checking the forecast could be a little more fun? This project uses the OpenWeatherMap API to fetch live weather data and translates it into a simple, visual, and delightful experience. The animated backgrounds and emoji-based system make it intuitive for everyone.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function exitFullscreenWeather() {
+            document.getElementById('fullscreen-weather-overlay').style.display = 'none';
+            if (document.exitFullscreen) document.exitFullscreen();
+        }
+    </script>
+</body>
+</html>
